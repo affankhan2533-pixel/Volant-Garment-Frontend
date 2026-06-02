@@ -1,0 +1,12 @@
+import api from './api.js';
+
+export const authService = {
+  register: (data) => api.post('/auth/register', data),
+  login: (data) => api.post('/auth/login', data),
+  logout: () => api.post('/auth/logout'),
+  getMe: () => api.get('/auth/me'),
+  updateProfile: (data) => api.put('/auth/update-profile', data),
+  changePassword: (data) => api.put('/auth/change-password', data),
+  addAddress: (data) => api.post('/auth/address', data),
+  deleteAddress: (id) => api.delete(`/auth/address/${id}`),
+};

@@ -1,0 +1,435 @@
+/* ── Luxury Fonts — Cormorant Garamond (editorial serif) + Inter (clean body) ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --navbar-h:    72px;          /* keep in sync with Navbar height */
+
+  /* Gold */
+  --gold:        #C8A96B;
+  --gold-light:  #D4B97A;
+  --gold-dark:   #A8893B;
+
+  /* Light mode */
+  --bg:          #F5F2ED;
+  --bg-alt:      #EDEAE4;
+  --bg-card:     #FFFFFF;
+  --fg:          #0A0A0A;
+  --fg-muted:    #5C5A55;
+  --fg-subtle:   #9A9790;
+  --border:      #E0DDD7;
+  --border-dark: #C8C4BC;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Dark mode */
+.dark {
+  --bg:          #080808;
+  --bg-alt:      #111111;
+  --bg-card:     #181818;
+  --fg:          #F0EDE8;
+  --fg-muted:    #9A9790;
+  --fg-subtle:   #5C5A55;
+  --border:      #222222;
+  --border-dark: #2C2C2C;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BASE RESET
+───────────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NAVBAR OFFSET — fixes content hidden under fixed navbar on EVERY page
+   main gets padding-top equal to navbar height automatically
+───────────────────────────────────────────────────────────────────────────── */
+main {
+  padding-top: var(--navbar-h);
+}
+
+/* Hero sections that intentionally sit behind the navbar override this */
+main > .hero-fullscreen:first-child {
+  margin-top: calc(-1 * var(--navbar-h));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY — strong, editorial, luxury
+───────────────────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;           /* stronger than before (was 400) */
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+
+/* Eyebrow / label text */
+.label-text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+::selection { background: var(--gold); color: #080808; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLL PROGRESS BAR
+───────────────────────────────────────────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--gold);
+  z-index: 9999;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   UTILITY CLASSES
+───────────────────────────────────────────────────────────────────────────── */
+.font-heading { font-family: var(--font-heading) !important; }
+.font-body    { font-family: var(--font-body) !important; }
+
+.bg-theme      { background-color: var(--bg); }
+.bg-theme-alt  { background-color: var(--bg-alt); }
+.bg-theme-card { background-color: var(--bg-card); }
+.text-theme    { color: var(--fg); }
+.text-muted    { color: var(--fg-muted); }
+.text-subtle   { color: var(--fg-subtle); }
+.border-theme  { border-color: var(--border); }
+
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SKELETON LOADER
+───────────────────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-alt) 25%, var(--border) 50%, var(--bg-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 35s linear infinite; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   GOLD DIVIDER
+───────────────────────────────────────────────────────────────────────────── */
+.divider-gold {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.25rem auto;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTAINER
+───────────────────────────────────────────────────────────────────────────── */
+.container-luxury {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+@media (max-width: 1024px) { .container-luxury { padding: 0 2rem; } }
+@media (max-width: 640px)  { .container-luxury { padding: 0 1.25rem; } }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SECTION SPACING
+───────────────────────────────────────────────────────────────────────────── */
+.section-padding { padding-top: 6rem; padding-bottom: 6rem; }
+@media (max-width: 768px) { .section-padding { padding-top: 4rem; padding-bottom: 4rem; } }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PAGE HERO BANNERS (dark strip at top of inner pages)
+───────────────────────────────────────────────────────────────────────────── */
+.page-hero {
+  background-color: #080808;
+  color: #F0EDE8;
+  padding: 5rem 0 4.5rem;
+  text-align: center;
+}
+
+.page-hero .label-text { color: var(--gold); }
+
+.page-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 600;
+  color: #F0EDE8;
+  margin-top: 0.75rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   IMAGE ZOOM
+───────────────────────────────────────────────────────────────────────────── */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 0.7s var(--ease-luxury); }
+.img-zoom:hover img { transform: scale(1.06); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PROFESSIONAL CSS ANIMATIONS
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Smooth underline on links ── */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ── Gold shimmer on hover (for cards, banners) ── */
+@keyframes goldShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-hover {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(200,169,107,0.12) 50%, transparent 60%);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.shimmer-hover:hover::before {
+  opacity: 1;
+  animation: goldShimmer 0.8s ease forwards;
+}
+
+/* ── Floating animation (for decorative elements) ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* ── Pulse glow (for gold accents) ── */
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,169,107,0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(200,169,107,0.15); }
+}
+.animate-pulse-gold { animation: pulseGold 3s ease-in-out infinite; }
+
+/* ── Reveal text line by line ── */
+@keyframes revealLine {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+.animate-reveal { animation: revealLine 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+/* ── Smooth border draw on focus ── */
+.input-luxury {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  outline: none;
+  transition: border-color 0.3s ease;
+  color: var(--fg);
+  font-family: var(--font-body);
+  padding: 0.75rem 0;
+  width: 100%;
+}
+.input-luxury:focus { border-bottom-color: var(--gold); }
+.input-luxury::placeholder { color: var(--fg-subtle); }
+
+/* ── Card lift on hover ── */
+.card-lift {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+.dark .card-lift:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* ── Stagger fade-in for lists (pure CSS) ── */
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.33s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.40s; }
+
+/* ── Smooth image reveal ── */
+.img-reveal {
+  overflow: hidden;
+}
+.img-reveal img {
+  transform: scale(1.08);
+  transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.6s ease;
+  opacity: 0;
+}
+.img-reveal img.loaded {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ── Cursor dot (luxury feel) ── */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+
+  #cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    mix-blend-mode: difference;
+  }
+
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,169,107,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+}
+
+/* ── Smooth scroll snap for sections ── */
+.scroll-snap-section {
+  scroll-snap-align: start;
+}
+
+/* ── Text gradient animation ── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.text-gradient-animated {
+  background: linear-gradient(270deg, #D4B97A, #C8A96B, #A8893B, #C8A96B, #D4B97A);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* ── Noise texture overlay (luxury feel) ── */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+/* ── Leaflet map overrides (import is handled in AddressMap component) ── */
+.leaflet-container {
+  font-family: var(--font-body) !important;
+  background: var(--bg-alt) !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0 !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+}
+.leaflet-control-zoom a {
+  color: var(--fg) !important;
+  background: var(--bg) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Leaflet z-index fixes — prevent map from overlaying navbar ── */
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-map-pane svg,
+.leaflet-map-pane canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer { z-index: 1 !important; }
+
+.leaflet-control { z-index: 2 !important; }
+.leaflet-top,
+.leaflet-bottom { z-index: 2 !important; }
+
+.leaflet-popup { z-index: 3 !important; }
+
+/* Contain the map strictly inside its wrapper */
+.leaflet-container {
+  position: relative !important;
+  z-index: 1 !important;
+  isolation: isolate;
+}
